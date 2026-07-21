@@ -37,3 +37,14 @@ exports.getProductBySlug = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+exports.getRelatedProducts = async (req, res) => {
+  try {
+    const product = await Product.findOne({ slug: req.params.slug, isActive: true });
+    if (!product) return res.status(404).json({ message: "Product not found" });
+    const related = await Product.find({
+      _id: { $ne: product._id }, isActive: true, tags: { $in: product.tags }
+    }).limit(4);
+    res.json(related);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
