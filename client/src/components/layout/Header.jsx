@@ -1,6 +1,10 @@
 import { Search, Heart, Bell, ShoppingCart } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
+import { Link } from "react-router-dom";
 
 export default function Header({ cartCount = 0 }) {
+  const { user, logout } = useAuth();
+
   return (
     <header className="h-16 flex items-center gap-4 px-6 border-b border-gray-100 bg-white sticky top-0 z-10">
       <div className="flex-1 max-w-md relative">
@@ -21,7 +25,13 @@ export default function Header({ cartCount = 0 }) {
           </span>
         )}
       </button>
-      <div className="w-8 h-8 rounded-full bg-gray-200" />
+      {user ? (
+        <button onClick={logout} className="w-8 h-8 rounded-full bg-violet-600 text-white text-xs font-bold flex items-center justify-center">
+          {user.name[0].toUpperCase()}
+        </button>
+      ) : (
+        <Link to="/login" className="text-sm font-medium text-violet-600">Log in</Link>
+      )}
     </header>
   );
 }

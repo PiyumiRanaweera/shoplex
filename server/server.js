@@ -12,6 +12,9 @@ app.use(express.json());
 const productRoutes = require("./routes/productRoutes");
 app.use("/api/products", productRoutes);
 
+const authRoutes = require("./routes/authRoutes");
+app.use("/api/auth", authRoutes);
+
 // health check — proves the API is alive
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", service: "shoplex-api" });
