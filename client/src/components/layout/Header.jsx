@@ -1,9 +1,11 @@
 import { Search, Heart, Bell, ShoppingCart } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { useCart } from "../../context/CartContext";
 import { Link } from "react-router-dom";
 
-export default function Header({ cartCount = 0 }) {
+export default function Header({ onCartClick }) {
   const { user, logout } = useAuth();
+  const { cartCount } = useCart();
 
   return (
     <header className="h-16 flex items-center gap-4 px-6 border-b border-gray-100 bg-white sticky top-0 z-10">
@@ -17,7 +19,7 @@ export default function Header({ cartCount = 0 }) {
       <div className="flex-1" />
       <button className="p-2 rounded-full hover:bg-gray-50"><Heart className="w-5 h-5 text-gray-500" /></button>
       <button className="p-2 rounded-full hover:bg-gray-50"><Bell className="w-5 h-5 text-gray-500" /></button>
-      <button className="relative p-2 rounded-full hover:bg-gray-50">
+      <button onClick={onCartClick} className="relative p-2 rounded-full hover:bg-gray-50">
         <ShoppingCart className="w-5 h-5 text-gray-500" />
         {cartCount > 0 && (
           <span className="absolute -top-1 -right-1 bg-violet-600 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getProductBySlug, getRelatedProducts } from "../api/products";
 import { Heart, ChevronLeft } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -10,6 +11,7 @@ export default function ProductDetail() {
   const [color, setColor] = useState(null);
   const [size, setSize] = useState(null);
   const [wished, setWished] = useState(false);
+  const { addToCart } = useCart();
 
   useEffect(() => {
     getProductBySlug(slug).then(p => {
@@ -103,6 +105,7 @@ export default function ProductDetail() {
 
           <div className="flex gap-3 mt-6">
             <button
+              onClick={() => addToCart(product, color, size)}
               disabled={stock === 0}
               className="flex-1 bg-violet-600 text-white font-semibold py-3 rounded-xl hover:bg-violet-700 disabled:bg-gray-200 disabled:text-gray-400"
             >
