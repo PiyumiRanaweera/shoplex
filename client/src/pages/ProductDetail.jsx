@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getProductBySlug, getRelatedProducts } from "../api/products";
-import { Heart, ChevronLeft } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { useWishlist } from "../context/WishlistContext";
+import { Heart, ChevronLeft } from "lucide-react";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -10,8 +11,8 @@ export default function ProductDetail() {
   const [related, setRelated] = useState([]);
   const [color, setColor] = useState(null);
   const [size, setSize] = useState(null);
-  const [wished, setWished] = useState(false);
   const { addToCart } = useCart();
+  const { toggleWish, isWished } = useWishlist();
 
   useEffect(() => {
     getProductBySlug(slug).then(p => {
@@ -112,10 +113,10 @@ export default function ProductDetail() {
               {stock === 0 ? "Sold out" : "Add to cart"}
             </button>
             <button
-              onClick={() => setWished(w => !w)}
+              onClick={() => toggleWish(product)}
               className="w-12 h-12 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50"
             >
-              <Heart className={`w-5 h-5 ${wished ? "fill-rose-500 text-rose-500" : "text-gray-400"}`} />
+              <Heart className={`w-5 h-5 ${isWished(product._id) ? "fill-rose-500 text-rose-500" : "text-gray-400"}`} />
             </button>
           </div>
         </div>

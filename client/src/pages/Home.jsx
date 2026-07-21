@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getProducts } from "../api/products";
 import ProductCard from "../components/product/ProductCard";
 import { useCart } from "../context/CartContext";
+import { useWishlist } from "../context/WishlistContext";
 
 const CATEGORIES = ["All", "Fashion", "Beauty", "Electronics", "Home & Living", "Sports"];
 
@@ -9,8 +10,8 @@ export default function Home() {
   const [products, setProducts] = useState([]);
   const [category, setCategory] = useState("All");
   const [loading, setLoading] = useState(true);
-  const [wishlist, setWishlist] = useState([]);
   const { addToCart } = useCart();
+  const { toggleWish, isWished } = useWishlist();
 
   useEffect(() => {
     setLoading(true);
@@ -19,12 +20,6 @@ export default function Home() {
       .catch(err => console.error(err))
       .finally(() => setLoading(false));
   }, [category]);
-
-  const toggleWish = (product) => {
-    setWishlist(w => w.some(p => p._id === product._id)
-      ? w.filter(p => p._id !== product._id)
-      : [...w, product]);
-  };
 
   const addToCartFromCard = (product) => {
     const firstVariant = product.variants[0];
@@ -64,7 +59,7 @@ export default function Home() {
               product={p}
               onAddToCart={addToCartFromCard}
               onToggleWish={toggleWish}
-              isWished={wishlist.some(w => w._id === p._id)}
+              isWished={isWished(p._id)}
             />
           ))}
         </div>
