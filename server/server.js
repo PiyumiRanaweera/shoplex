@@ -5,10 +5,12 @@ const mongoose = require("mongoose");
 const dns = require("dns");
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
-const productRoutes = require("./routes/productRoutes");
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+const productRoutes = require("./routes/productRoutes");
+app.use("/api/products", productRoutes);
 
 // health check — proves the API is alive
 app.get("/api/health", (req, res) => {
