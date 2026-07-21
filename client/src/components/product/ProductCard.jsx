@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function ProductCard({ product, onAddToCart, onToggleWish, isWished }) {
   const { name, images, basePrice, finalPrice, discountPct, variants = [], ratingAvg, ratingCount } = product;
@@ -32,7 +33,9 @@ export default function ProductCard({ product, onAddToCart, onToggleWish, isWish
       </div>
 
       <div className="p-3">
-        <h3 className="text-sm font-medium text-gray-800 truncate">{name}</h3>
+        <Link to={`/products/${product.slug}`}>
+          <h3 className="text-sm font-medium text-gray-800 truncate">{name}</h3>
+        </Link>
 
         <div className="flex items-center gap-1 mt-1 text-xs text-gray-400">
           <span className="text-amber-400">★</span>
