@@ -44,3 +44,20 @@ exports.me = async (req, res) => {
   if (!user) return res.status(404).json({ message: "User not found" });
   res.json({ id: user._id, name: user.name, email: user.email, role: user.role });
 };
+
+exports.getWishlist = async (req, res) => {
+  const user = await User.findById(req.user.id).populate("wishlist");
+  res.json(user.wishlist);
+};
+
+exports.toggleWishlist = async (req, res) => {
+  const { productId } = req.params;
+  const user = await User.findById(req.user.id);
+  const has = user.wishlist.some(id => id.toString() === productId);
+
+  if (has) user.wishlist.pull(productId);
+  else user.wishlist.push(productId);
+
+  await user.save();
+  res.json({ wishlist: user.wishlist, added: !has });
+};
