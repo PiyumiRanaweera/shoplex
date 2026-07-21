@@ -5,6 +5,7 @@ const mongoose = require("mongoose");
 const dns = require("dns");
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
+const productRoutes = require("./routes/productRoutes");
 const app = express();
 app.use(cors());
 app.use(express.json());
