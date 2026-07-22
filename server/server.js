@@ -7,6 +7,11 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
 app.use(cors());
+
+// Webhook route needs raw body — must come BEFORE express.json()
+const { stripeWebhook } = require("./controllers/checkoutController");
+app.post("/api/checkout/webhook", express.raw({ type: "application/json" }), stripeWebhook);
+
 app.use(express.json());
 
 const productRoutes = require("./routes/productRoutes");
@@ -17,6 +22,9 @@ app.use("/api/auth", authRoutes);
 
 const userRoutes = require("./routes/userRoutes");
 app.use("/api/users", userRoutes);
+
+const checkoutRoutes = require("./routes/checkoutRoutes");
+app.use("/api/checkout", checkoutRoutes);
 // health check — proves the API is alive
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", service: "shoplex-api" });
