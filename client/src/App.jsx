@@ -6,9 +6,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ProtectedRoute from "./components/ProtectedRoute";
 import OrderSuccess from "./pages/OrderSuccess";
+import Orders from "./pages/Orders";
 
 function Wishlist() { return <div>Your wishlist (coming in Phase 5)</div>; }
-function Orders() { return <div>Your orders (coming in Phase 7)</div>; }
 function Admin() { return <div>Admin dashboard (coming in Phase 8)</div>; }
 
 export default function App() {
